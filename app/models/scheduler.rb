@@ -12,6 +12,5 @@ class Scheduler
     navigate_to_scheduler(user)
 
     lessions.each { schedule_modal.schedule(it) }
-    schedule_modal.schedule(lessions.first)
   end
 end

@@ -49,7 +49,7 @@ class Lesson
   scope :by_date_range, ->(start_date, end_date) { where(scheduled_at: start_date..end_date) }
   scope :today, -> { where(scheduled_at: Date.current) }
   scope :upcoming, -> { where(scheduled_at: Date.current..) }
-  scope :available_classes_by_day, ->(limit) { where(status: "pending", :kind.in => [ "class", "quiz_unit" ]).limit(limit) }
+  scope :availables, -> { where(status: "pending", :kind.in => [ "class", "quiz_unit" ]).limit(MIN_CLASSES_PER_DAY) }
 
   # Indexes
   index({ user_id: 1, scheduled_at: 1 })
@@ -86,6 +86,10 @@ class Lesson
   # Métodos de instancia
   def mandatory?
     TYPES[kind.to_sym][:required]
+  end
+
+  def quiz?
+    kind == "quiz_unit"
   end
 
   def optional?

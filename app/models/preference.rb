@@ -3,7 +3,14 @@ class Preference
   include Mongoid::Timestamps::Updated
 
   # Constants
-  OFFICES = %w[Bello Medellin Envigado].freeze
+
+  # ids from modal select
+  OFFICES = {
+    bello: "25",
+    centro_medellin: "21",
+    envigado: "28"
+  }
+
   COURSES = %w[A1 A2 B1 B2 C1 C2].freeze
 
   # Fields
@@ -15,7 +22,7 @@ class Preference
   embedded_in :user
 
   # Validations
-  validates :office, presence: true, inclusion: { in: OFFICES }
+  validates :office, presence: true, inclusion: { in: OFFICES.keys.map(&:upcase) }
   validates :course, presence: true, inclusion: { in: COURSES }
 
   # Scopes

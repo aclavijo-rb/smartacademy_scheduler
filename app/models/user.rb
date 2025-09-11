@@ -62,38 +62,7 @@ class User
   index({ created_at: 1 })
   index({ active: 1 })
 
-  # Simple method to register a class
-  def register_class(course_code, date, time)
-    return { success: false, error: "Usuario inactivo" } unless active?
-
-    lesson = Lesson.create!(
-      user: self,
-      course_code: course_code,
-      scheduled_date: date,
-      start_time: time,
-      end_time: calculate_end_time(time),
-      duration_minutes: 90,
-      status: "scheduled"
-    )
-
-    {
-      success: true,
-      lesson_id: lesson.id.to_s,
-      message: "Clase #{course_code} registrada para #{date} a las #{time}"
-    }
-  rescue => e
-    { success: false, error: e.message }
-  end
-
-  def full_name
-    "#{first_name} #{last_name}".strip
-  end
-
-
-  private
-
-  def calculate_end_time(start_time)
-    time = Time.parse(start_time)
-    (time + 90.minutes).strftime("%H:%M")
+  def available_lessons
+    lessons.availables
   end
 end
